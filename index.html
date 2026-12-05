@@ -837,6 +837,47 @@ input.codin{font-size:1.6rem;letter-spacing:.4em;text-align:center;font-weight:7
 .pf-box .note{text-align:center;margin:0}
 body.pf-lock{overflow:hidden}
 .okmsg{background:#E6F4EA;color:#1E7A3C;border-radius:14px;padding:12px 14px;font-weight:600;margin:0 0 12px}
+
+/* v10.18 · Antes y después (próximamente) */
+.antdes{margin:18px 0 4px;background:linear-gradient(160deg,#FFF6EE 0%,var(--surface) 70%);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.antdes .ad-top{display:flex;align-items:center;gap:12px}
+.antdes .ad-ic{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--accent-soft)}
+.antdes small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.antdes .ad-top b{display:block;font-family:'Bodoni Moda',serif;font-size:21px;line-height:1.2;margin-top:2px}
+.antdes .ad-fotos{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 10px}
+.antdes .ad-f{position:relative;flex:1 1 0;max-width:150px;aspect-ratio:4/5;border-radius:14px;border:1.5px dashed var(--accent-2);background:#FBF3EA;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.antdes .ad-f.on{background:#FFEBDD}
+.antdes .ad-f i{position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);background-size:220% 100%;animation:adbrillo 2.4s ease-in-out infinite}
+.antdes .ad-f.on i{animation-delay:.6s}
+.antdes .ad-f span{position:relative;margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.85);padding:4px 10px;border-radius:999px}
+.antdes .ad-arrow{color:var(--accent);font-size:20px;font-weight:700}
+.antdes p{margin:0;font-size:14px;line-height:1.5;color:var(--muted);text-align:center}
+@keyframes adbrillo{0%{background-position:120% 0}100%{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.antdes .ad-f i{animation:none}}
+
+/* v10.18 · Panel: lugares libres, te extrañamos y estadísticas */
+.huecos{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0;box-shadow:var(--shadow)}
+.huecos h3{margin:0 0 2px}.huecos>.note{margin:0 0 10px}
+.hgrow{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.hgd{flex:0 0 96px}.hgd b{display:block;font-size:.95rem}.hgd small{color:var(--muted);font-size:.78rem}
+.hgr{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.hgr span{background:var(--accent-soft);color:var(--ink);font-weight:600;font-size:.85rem;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.hgbtns{flex-wrap:wrap;gap:8px;margin-top:12px}.hgbtns .btn{flex:1 1 auto;width:auto;min-width:150px;margin:0;text-align:center}
+.hgimg{display:flex;gap:16px;align-items:flex-start;margin-top:14px;flex-wrap:wrap}
+.hgimg img{width:180px;max-width:46%;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hgimg>div{flex:1;min-width:200px;display:grid;gap:8px}.hgimg .note{margin:0}.hgimg .btn{width:auto;margin:0}
+.hglink{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hglink code{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:.78rem;word-break:break-all;flex:1;min-width:0}
+.espl.sutil{color:var(--muted);font-weight:500}.espl small{font-size:.75rem}
+a.espl{cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:8px 0 18px}
+.stbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+.stbox h4{margin:0 0 8px;font-size:.95rem}.stbox .sth4{margin-top:14px}.stbox .note{margin:0 0 10px}
+.strow{display:grid;grid-template-columns:minmax(78px,38%) 1fr auto;align-items:center;gap:4px 10px;margin:0 0 8px;font-size:.86rem}
+.strow .stl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strow .stbar{height:10px;background:var(--bg);border-radius:999px;overflow:hidden}.strow .stbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:999px}
+.strow b{min-width:18px;text-align:right}
+.strow small{grid-column:1/-1;color:var(--muted);font-size:.76rem;margin:-4px 0 2px}
+.rcx{display:block;font-size:.74rem;color:var(--muted);margin-top:3px;white-space:nowrap}
 </style>
 
 </head>
@@ -875,7 +916,7 @@ function webLlamar(fn, args, ok, mal, intento){
 }
 function webRun(s, f){ return new Proxy({}, { get: (_, k) => k==='withSuccessHandler' ? h => webRun(h, f) : k==='withFailureHandler' ? h => webRun(s, h) : (...a) => webLlamar(k, a, s, f, 0) }); }
 window.google = { script: { run: webRun(null, null) } };
-function webParams(){ const q = new URLSearchParams(location.search); const p = {}; ['cod','r','c','g','me','rs','rgp','cb','ref','regalar','k','a','sello'].forEach(k => { if(q.has(k)) p[k] = q.get(k); }); return p; }
+function webParams(){ const q = new URLSearchParams(location.search); const p = {}; ['cod','r','c','g','me','rs','rgp','cb','ref','regalar','k','a','sello','e'].forEach(k => { if(q.has(k)) p[k] = q.get(k); }); return p; }
 function aplicarMarca(m){
   if(!m) return;
   const R = document.documentElement.style;
@@ -1033,6 +1074,7 @@ function tarjetasMini(){
   return html.length>1 ? `<div class="tscgrid">${html.join('')}</div>` : html.join('');
 }
 let ESP = null;
+const ORIGEN = (()=>{ try{ const o=new URLSearchParams(location.search).get('o'); if(o) localStorage.setItem('agOri', JSON.stringify({o:String(o).slice(0,20), t:Date.now()})); const x=JSON.parse(localStorage.getItem('agOri')||'null'); return x && Date.now()-x.t < 7*864e5 ? x.o : ''; }catch(e){ return ''; } })();
 const SES = {
   get(){ try{ return localStorage.getItem('agSes') || sessionStorage.getItem('agSes') || ''; }catch(e){ return ''; } },
   set(tok, recordar){ try{ localStorage.removeItem('agSes'); sessionStorage.removeItem('agSes'); (recordar===false?sessionStorage:localStorage).setItem('agSes', tok); }catch(e){} },
@@ -1103,7 +1145,7 @@ function cuentaHTML(r){
   return `<div class="cuenta"><div class="cnum"><b>${dias}</b><small>d\u00edas</small></div><div><b>Faltan ${dias} d\u00edas para tu turno</b><span>${DIAS[fdate(p.fecha).getDay()]} ${fdate(p.fecha).getDate()} de ${MESL[fdate(p.fecha).getMonth()]} \u00b7 ${p.inicio} h</span></div></div>`;
 }
 function resena(){
-  const R=RETORNO; let n=R.ya||0;
+  const R=RETORNO; let n=R.pre||R.ya||0;
   const pinta=()=>{
     app.innerHTML=`<div class="rs"><div class="hola">\u00a1Hola, ${esc(R.nombre)}! \ud83d\udc9b</div><h2>\u00bfC\u00f3mo te fue?</h2><p class="sub">${esc(R.servicios)} \u00b7 ${fcorta(R.fecha)}</p>
       <div class="stars" role="radiogroup" aria-label="Tu puntaje">${[1,2,3,4,5].map(i=>`<button type="button" class="star${i<=n?' on':''}" data-n="${i}" role="radio" aria-checked="${i===n}" aria-label="${i} estrella${i>1?'s':''}" style="animation-delay:${i*0.06}s">\u2605</button>`).join('')}</div>
@@ -1124,6 +1166,7 @@ function resena(){
     }
   };
   pinta();
+  if(R.pre) sigue();
 }
 function regaloMPFinal(r){
   if(r.ok){
@@ -1418,7 +1461,7 @@ function gate(){
       if(clave.length<6){ error({message:'La contrase\u00f1a tiene que tener al menos 6 caracteres.'}); document.getElementById('r-pw').focus(); return; }
       const b=document.getElementById('r-go'); b.disabled=true; b.textContent='Guardando\u2026';
       google.script.run.withSuccessHandler(r=>{ if(r && r.existe){ st.gate={modo:'tel', err:r.msg, recordar}; gate(); return; } if(r.token) SES.set(r.token, recordar); st.reco=r; st.name=r.nombre; st.tieneCumple=true; st.gate=null; st.recoAviso=r.yaExistia?'ya':'nueva'; paso1(); window.scrollTo(0,0); })
-        .withFailureHandler(e=>{ b.disabled=false; b.textContent='Registrarme y elegir servicio'; error(e); }).registrarClienta({nombre:st.name, telefono:st.phone, email:st.email, cumple:st.cumple, anio:st.anio, barrio:st.barrio, localidad:st.localidad, ref:st.ref, recordar, clave});
+        .withFailureHandler(e=>{ b.disabled=false; b.textContent='Registrarme y elegir servicio'; error(e); }).registrarClienta({nombre:st.name, telefono:st.phone, email:st.email, cumple:st.cumple, anio:st.anio, barrio:st.barrio, localidad:st.localidad, ref:st.ref, origen:ORIGEN, recordar, clave});
     };
   } else {
     app.innerHTML = gateCab()+`<div class="gate"><div class="hola">\u00a1Hola! \ud83d\udc4b</div><p class="sub">Para reservar tu turno, entr\u00e1 a tu cuenta o registrate. Es una sola vez: despu\u00e9s qued\u00e1s adentro en tu celular.</p>
@@ -1431,6 +1474,11 @@ function gate(){
   }
   const gb=document.getElementById('g-back'); if(gb) gb.onclick=()=>{ G.modo=''; G.err=''; gate(); };
   window.scrollTo(0,0);
+}
+function antesDespues(){
+  return `<div class="antdes" role="note"><div class="ad-top"><span class="ad-ic" aria-hidden="true">\ud83d\udcf8</span><div><small>Antes y despu\u00e9s</small><b>Estamos trabajando \u2728</b></div></div>
+    <div class="ad-fotos" aria-hidden="true"><div class="ad-f"><i></i><span>Antes</span></div><div class="ad-arrow">\u2192</div><div class="ad-f on"><i></i><span>Despu\u00e9s</span></div></div>
+    <p>Muy pronto vas a ver ac\u00e1 resultados reales de nuestras clientas. \u00a1Preparate para enamorarte! \ud83d\udc9b</p></div>`;
 }
 function paso1(){
   setTimeout(()=>{ if(perfilFalta()) perfilModal(); },0);
@@ -1446,6 +1494,7 @@ function paso1(){
       return `<div class="svcwrap"><button class="svc" data-id="${esc(s.id)}" aria-pressed="${on}"><span class="tick" aria-hidden="true"></span><span class="svcmain">${s.top?'<span class="badge-top">M\u00e1s solicitado</span>':''}<b>${esc(s.nombre)}</b><small>${dtxt} \u00b7 se\u00f1a ${sena(s)}</small></span><span class="price">${price(s)}</span></button>
       ${s.opciones.length && on ? `<div class="opts" role="radiogroup" aria-label="Tiempo para ${esc(s.nombre)}"><small>\u00bfCu\u00e1l es tu caso?</small>${s.opciones.map((o,i)=>`<button class="opt" role="radio" aria-checked="${i===oi}" data-id="${esc(s.id)}" data-o="${i}">${esc(o[0])} \u00b7 ${durTxt(o[1])}</button>`).join('')}</div>`:''}</div>`}).join('')+(st.para!=='amiga'?prodsDisp().filter(p=>S(p.con).cat===g).map(p=>prodOferta(p)).join(''):'')).join('')}</div>
     ${(X=>X.length?`<div class="pextra"><h3>\ud83d\udecd\ufe0f Para llevarte</h3>${X.map(x=>prodOferta(x.p,x)).join('')}</div>`:'')(prodsExtra())}
+    ${antesDespues()}
     ${D.conAmiga ? (st.amiga ? `<div class="amigabox on"><span class="ai">\ud83d\udc6f</span><span><b>Ven\u00eds con una amiga</b><small>Eleg\u00ed en <b>"Para tu amiga"</b> lo que se hace ella. Sus turnos van uno despu\u00e9s del otro y pag\u00e1s una sola transferencia.</small></span><button type="button" class="lnk" id="b-amigax">Quitar</button></div>`
       : `<button type="button" class="amigabox" id="b-amiga"><span class="ai">\ud83d\udc6f</span><span><b>\u00bfVen\u00eds con una amiga o familiar?</b><small>Reserv\u00e1 los dos turnos seguidos y pag\u00e1 todo junto en un solo pago.</small></span><span class="mas">+</span></button>`) : ''}
     ${D.regalar ? `<button type="button" class="amigabox gift" id="b-regalar"><span class="ai">\ud83c\udf81</span><span><b>\u00bfQuer\u00e9s regalar un servicio?</b><small>Compr\u00e1 una tarjeta regalo y mand\u00e1sela por WhatsApp.</small></span><span class="mas">\u203a</span></button>` : ''}
@@ -1630,7 +1679,7 @@ function paso4(){
 }
 
 const cuotasTag = () => D.cuotas>1 ? ` <span class="cuotag">hasta ${D.cuotas} cuotas</span>` : '';
-function datosReserva(){ return {ses:SES.get(), items:cur().items, fecha:st.day, inicio:st.time, nombre:st.name, telefono:st.phone, email:st.email, medio:st.medio, codigo:st.q&&st.q.cod?st.q.cod.codigo:'', pago:st.pago, cumple:st.cumple, reconocida:esReco(), ref:st.ref, productos:prodsElegidos().map(p=>p.id),
+function datosReserva(){ return {ses:SES.get(), items:cur().items, fecha:st.day, inicio:st.time, nombre:st.name, telefono:st.phone, email:st.email, medio:st.medio, codigo:st.q&&st.q.cod?st.q.cod.codigo:'', pago:st.pago, cumple:st.cumple, reconocida:esReco(), ref:st.ref, origen:ORIGEN, productos:prodsElegidos().map(p=>p.id),
   amiga: conAmiga() ? {items:curB().items, nombre:st.amiga.nombre, telefono:st.amiga.phone, email:st.amiga.email, cumple:st.amiga.cumple} : null}; }
 
 function reservarMP(){
