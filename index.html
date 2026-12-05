@@ -878,6 +878,69 @@ a.espl{cursor:pointer}
 .strow b{min-width:18px;text-align:right}
 .strow small{grid-column:1/-1;color:var(--muted);font-size:.76rem;margin:-4px 0 2px}
 .rcx{display:block;font-size:.74rem;color:var(--muted);margin-top:3px;white-space:nowrap}
+@media (max-width:560px){.trec th:nth-child(2),.trec td:nth-child(2){display:none}}
+
+/* v10.19 · Galería de resultados */
+header.top{position:relative}
+header.top:has(.galbtn){margin-bottom:30px}
+.galbtn{position:absolute;right:18px;bottom:-17px;display:inline-flex;align-items:center;gap:6px;font:600 .82rem var(--body);color:var(--accent);background:var(--surface);border:1.5px solid var(--accent);border-radius:999px;padding:7px 14px;box-shadow:0 4px 12px rgba(224,97,31,.18);cursor:pointer;z-index:2}
+.galbtn:hover{background:var(--accent-soft)}
+button.galprev{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.galprev .ad-top{position:relative}.galprev .mas{margin-left:auto;font-size:1.6rem;color:var(--accent);line-height:1}
+.gp-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
+.gp-fotos span{aspect-ratio:1;border-radius:12px;background:#FBF3EA center/cover no-repeat;border:1px solid var(--line)}
+.gal-ov{position:fixed;inset:0;z-index:60;background:rgba(46,48,51,.55);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px}
+.gal-box{background:var(--bg);border-radius:22px;width:100%;max-width:980px;padding:18px 16px 16px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.gal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.gal-head small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.gal-head h2{margin:2px 0 0;font-family:var(--display);font-size:1.9rem}
+.gal-x{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.5rem;line-height:1;cursor:pointer;color:var(--ink)}
+.gal-cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.gal-cats button{flex:0 0 auto;font:600 .85rem var(--body);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.gal-cats button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.gcard{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.cmp{position:relative;aspect-ratio:4/5;overflow:hidden;background:#FBF3EA;--p:50%;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.cmp-a{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp-h{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.25);pointer-events:none}
+.cmp-h::after{content:'‹ ›';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:var(--accent);font:700 16px/38px var(--body);text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.25);letter-spacing:2px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.cmp-l{position:absolute;top:10px;font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.9);color:var(--ink);padding:4px 9px;border-radius:999px;pointer-events:none}
+.cmp-l.a{left:10px}.cmp-l.d{right:10px}
+.gcard figcaption{padding:12px 14px 14px;display:grid;gap:6px}
+.gcard figcaption b{font-size:1rem}
+.gst{color:#E8A93A;letter-spacing:2px;font-size:1rem}.gst i{font-style:normal;color:var(--line)}
+.gcard q{font-size:.92rem;line-height:1.5;color:var(--ink);font-style:italic;quotes:"“" "”"}
+.gnom{font-size:.8rem;color:var(--muted);margin-top:-2px}
+.gquiero{margin:6px 0 0;width:100%}
+.gal-pie{text-align:center;margin:14px 0 0}
+.egal{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px 6px;margin:16px 0 4px;box-shadow:var(--shadow)}
+.egal h3{margin:0 0 10px}
+.egrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.egf{flex:0 0 74px;height:92px;border-radius:12px;background:#FBF3EA center/cover no-repeat;border:1px solid var(--line)}
+.egrow>div{display:grid;gap:4px;min-width:0}.egrow span{font-size:.85rem;color:var(--muted)}
+.egbtn{width:auto;justify-self:start;padding:9px 16px;font-size:.85rem;margin:4px 0 0}
+.rsf5{width:100%;text-align:left;margin:6px 0 4px}.rsgr{font-weight:600;color:var(--ok)}
+@media (max-width:420px){.galbtn{right:14px;padding:6px 12px;font-size:.78rem}.gal-grid{grid-template-columns:1fr}.gal-ov{padding:10px 8px}.gal-box{padding:14px 12px}}
+
+/* v10.19 · Panel: publicar en la galería */
+.gpub{display:grid;gap:8px;margin:4px 0 12px}
+.gpi{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.gpi>div{flex:1;min-width:0;display:grid;gap:2px}.gpi .note{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gpt{flex:0 0 52px;width:52px;height:64px;border-radius:10px;background:#FBF3EA center/cover no-repeat;border:1px solid var(--line);display:block}
+.galform{background:var(--surface);border:1.5px dashed var(--accent-2);border-radius:16px;padding:12px 14px;margin:6px 0 14px}
+.galform summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.galform form{display:grid;gap:10px;margin-top:12px}
+.gsel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gsel label{min-width:0}.gsel select{width:100%}
+.gprev{display:flex;gap:10px}
+.gprev span{width:92px;height:115px;border-radius:12px;border:1.5px dashed var(--line);background:#FBF3EA center/cover no-repeat;display:grid;place-items:center;font-size:.75rem;color:var(--muted)}
+.gprev span.on{border-style:solid;border-color:var(--accent-2)}
+.gtab{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:8px 0 18px}
+.gti{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:4px;justify-items:start;min-width:0}
+.gti .gpt{width:100%;height:auto;aspect-ratio:4/5;flex:none}.gti b{font-size:.85rem}.gti .note{margin:0;font-size:.78rem}
+@media (max-width:420px){.gsel{grid-template-columns:1fr}}
+@media (max-width:420px){.cmp{aspect-ratio:1/1}}
 </style>
 
 </head>
@@ -1155,8 +1218,13 @@ function resena(){
   const sigue=()=>{
     const box=document.getElementById('rs-sig');
     if(n===5){ box.innerHTML='<div class="loading" style="padding:14px"><span class="spin"></span>Guardando\u2026</div>';
-      google.script.run.withSuccessHandler(r=>{ fiesta(); box.innerHTML=`<div class="rsok"><b>\u00a1Gracias! Nos alegraste el d\u00eda \ud83d\udc9b</b>${r.google?`<span>\u00bfNos ayud\u00e1s cont\u00e1ndolo en Google? Son 30 segundos y hace que m\u00e1s personas nos conozcan.</span><a class="btn" href="${esc(r.google)}" target="_blank" rel="noopener">\u2b50 Dejar mi rese\u00f1a en Google</a>`:''}</div>`; })
-        .withFailureHandler(e=>{ box.innerHTML=''; error(e); }).opinar(R.id, R.k, 5, '');
+      google.script.run.withSuccessHandler(r=>{ fiesta(); box.innerHTML=`<div class="rsok"><b>\u00a1Gracias! Nos alegraste el d\u00eda \ud83d\udc9b</b>
+        <form id="rsf5" class="rsf rsf5"><label for="rs-c5">${R.galeria?'Contanos qu\u00e9 te pareci\u00f3 <span class="note">(se muestra junto a tu foto en la galer\u00eda \ud83d\udcf8)</span>':'\u00bfQuer\u00e9s contarnos qu\u00e9 te gust\u00f3? <span class="note">(opcional)</span>'}<textarea id="rs-c5" rows="3" maxlength="300" placeholder="Ej.: \u00a1Me encant\u00f3 c\u00f3mo quedaron!">${esc(R.comentario||'')}</textarea></label><button class="btn ghost" type="submit">Enviar comentario</button></form>
+        ${r.google?`<span>\u00bfNos ayud\u00e1s cont\u00e1ndolo en Google? Son 30 segundos y hace que m\u00e1s personas nos conozcan.</span><a class="btn" href="${esc(r.google)}" target="_blank" rel="noopener">\u2b50 Dejar mi rese\u00f1a en Google</a>`:''}</div>`;
+        const f5=document.getElementById('rsf5'); f5.onsubmit=e=>{ e.preventDefault(); const c=document.getElementById('rs-c5').value.trim(); if(!c){ document.getElementById('rs-c5').focus(); return; }
+          const bt=f5.querySelector('button'); bt.disabled=true; bt.textContent='Enviando\u2026';
+          google.script.run.withSuccessHandler(()=>{ f5.outerHTML='<span class="rsgr">\u00a1Gracias por tus palabras! \ud83d\udc9b</span>'; }).withFailureHandler(e2=>{ bt.disabled=false; bt.textContent='Enviar comentario'; error(e2); }).opinar(R.id, R.k, 5, c); }; })
+        .withFailureHandler(e=>{ box.innerHTML=''; error(e); }).opinar(R.id, R.k, 5, R.ya===5?(R.comentario||''):'');
     } else {
       box.innerHTML=`<form id="rsf" class="rsf"><label for="rs-c">\u00bfQu\u00e9 podr\u00edamos mejorar? <span class="note">(lo lee solo ${esc(D.pro||D.negocio)})</span><textarea id="rs-c" rows="3" maxlength="500" placeholder="Contanos con confianza\u2026"></textarea></label><button class="btn" type="submit">Enviar</button></form>`;
       document.getElementById('rsf').onsubmit=e=>{ e.preventDefault(); const c=document.getElementById('rs-c').value.trim();
@@ -1232,6 +1300,7 @@ function espacio(){
     ${sg && !sg.tieneTurno ? `<div class="siempre"><div><small>Lo de siempre</small><b>${esc(sg.nombre)}</b><span>Tu \u00faltima visita fue el ${fcorta(sg.ultima)}${sg.toca?(sg.yaToca?' \u00b7 <b>\u00a1ya te toca!</b>':` \u00b7 te toca alrededor del <b>${fcorta(sg.toca)}</b>`):''}</span></div><button class="btn" type="button" id="e-siempre">Reservar lo de siempre</button></div>` : ''}
     <button class="btn ${sg && !sg.tieneTurno?'ghost':''} eres" type="button" id="e-res">Reservar un turno</button>
     ${D.regalar?'<button class="espl" type="button" id="e-regalar">\ud83c\udf81 Regalarle un servicio a alguien</button>':''}
+    ${galEspHTML(r)}
     <h3>Tus pr\u00f3ximos turnos</h3>
     ${r.proximos.length ? r.proximos.map(t=>`<div class="ecard"><div class="ed"><small>${DIAS[fdate(t.fecha).getDay()]}</small><b>${fdate(t.fecha).getDate()}/${fdate(t.fecha).getMonth()+1}</b><span>${t.inicio}</span></div><div class="ei"><b>${esc(t.servicios)}</b><span>${dLargo(t.fecha)}, de ${t.inicio} a ${t.fin} h${t.estado==='a verificar'?' \u00b7 <i>verificando tu se\u00f1a</i>':''}${t.saldo?' \u00b7 en el local abon\u00e1s '+fmt$(t.saldo):''}</span><a href="${esc(t.link)}" target="_top">Cambiar o cancelar</a></div></div>`).join('') : '<p class="note">No ten\u00e9s turnos reservados.</p>'}
     ${(r.regalos.length||r.cupones.length||r.canjes.length) ? `<h3>Tus regalos y descuentos</h3>
@@ -1255,6 +1324,7 @@ function espacio(){
     <div class="salirbox"><button class="espl" type="button" id="e-salir">${SES.get()?'Cerrar sesi\u00f3n':'Salir'}</button></div>`;
   document.getElementById('e-res').onclick=()=>irAReservar('');
   document.getElementById('e-salir').onclick=salir;
+  const egl=document.getElementById('e-gal'); if(egl) egl.onclick=()=>galeria();
   const erg=document.getElementById('e-regalar'); if(erg) erg.onclick=()=>{ st.rg={sel:{}, para:'', de:ESP.nombre, mensaje:'', name:'', phone:ESP.tel, email:'', file:null}; st.name=ESP.nombre; st.phone=ESP.tel; st.step='rg1'; render(); };
   const es=document.getElementById('e-siempre'); if(es) es.onclick=()=>{ irAReservar(''); setTimeout(()=>{ const b=document.getElementById('b-siempre'); if(b) b.click(); },30); };
   app.querySelectorAll('[data-usar]').forEach(b=>b.onclick=()=>irAReservar(b.dataset.usar));
@@ -1476,9 +1546,50 @@ function gate(){
   window.scrollTo(0,0);
 }
 function antesDespues(){
+  const G=D.galeria||[];
+  if(G.length) return `<button type="button" class="antdes galprev" id="b-galprev"><div class="ad-top"><span class="ad-ic" aria-hidden="true">\ud83d\udcf8</span><div><small>Galer\u00eda de resultados</small><b>Mir\u00e1 trabajos reales \u2728</b></div><span class="mas" aria-hidden="true">\u203a</span></div>
+    <div class="gp-fotos">${G.slice(0,3).map(g=>`<span style="background-image:url('${esc(g.despues)}')" role="img" aria-label="${esc(g.servicio)}"></span>`).join('')}</div>
+    <p>${G.length} ${G.length===1?'trabajo':'trabajos'} con el antes y despu\u00e9s, y lo que opinaron nuestras clientas \ud83d\udc9b</p></button>`;
   return `<div class="antdes" role="note"><div class="ad-top"><span class="ad-ic" aria-hidden="true">\ud83d\udcf8</span><div><small>Antes y despu\u00e9s</small><b>Estamos trabajando \u2728</b></div></div>
     <div class="ad-fotos" aria-hidden="true"><div class="ad-f"><i></i><span>Antes</span></div><div class="ad-arrow">\u2192</div><div class="ad-f on"><i></i><span>Despu\u00e9s</span></div></div>
     <p>Muy pronto vas a ver ac\u00e1 resultados reales de nuestras clientas. \u00a1Preparate para enamorarte! \ud83d\udc9b</p></div>`;
+}
+function botonGaleria(){
+  const top=document.querySelector('header.top'); if(!top || !(D.galeria||[]).length || document.getElementById('b-gal')) return;
+  const b=document.createElement('button'); b.type='button'; b.id='b-gal'; b.className='galbtn'; b.innerHTML='<span aria-hidden="true">\ud83d\udcf8</span> Galer\u00eda'; b.onclick=()=>galeria(); top.appendChild(b);
+}
+function estrellasTxt(n){ return n ? '\u2605'.repeat(n)+'<i>'+'\u2605'.repeat(5-n)+'</i>' : ''; }
+function galeria(cat){
+  const G=D.galeria||[]; if(!G.length) return;
+  const cats=[...new Set(G.map(g=>g.cat).filter(Boolean))];
+  const L=cat?G.filter(g=>g.cat===cat):G;
+  const prev=document.querySelector('.gal-ov'); if(prev) prev.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div class="gal-ov" role="dialog" aria-modal="true" aria-labelledby="gal-t"><div class="gal-box">
+    <div class="gal-head"><div><small>Resultados reales</small><h2 id="gal-t">Galer\u00eda</h2></div><button type="button" class="gal-x" id="gal-x" aria-label="Cerrar">\u00d7</button></div>
+    ${cats.length>1?`<div class="gal-cats" role="tablist"><button type="button" role="tab" data-gcat="" aria-selected="${!cat}">Todos</button>${cats.map(c=>`<button type="button" role="tab" data-gcat="${esc(c)}" aria-selected="${c===cat}">${esc(c)}</button>`).join('')}</div>`:''}
+    <div class="gal-grid">${L.map(g=>`<figure class="gcard">
+      ${g.antes?`<div class="cmp" style="--p:50%"><img src="${esc(g.despues)}" alt="Despu\u00e9s: ${esc(g.servicio)}" loading="lazy"><div class="cmp-a"><img src="${esc(g.antes)}" alt="Antes: ${esc(g.servicio)}" loading="lazy"></div><span class="cmp-l a">Antes</span><span class="cmp-l d">Despu\u00e9s</span><i class="cmp-h" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Desliz\u00e1 para comparar antes y despu\u00e9s"></div>`
+        :`<div class="cmp solo"><img src="${esc(g.despues)}" alt="${esc(g.servicio)}" loading="lazy"><span class="cmp-l d">Resultado</span></div>`}
+      <figcaption><b>${esc(g.servicio)}</b>${g.estrellas?`<span class="gst">${estrellasTxt(g.estrellas)}</span>`:''}
+        ${g.texto?`<q>${esc(g.texto)}</q><span class="gnom">\u2014 ${esc(g.nombre)}</span>`:''}
+        ${S(g.serv)?`<button type="button" class="btn ghost gquiero" data-gserv="${esc(g.serv)}">Quiero este servicio</button>`:''}</figcaption></figure>`).join('')}</div>
+    <p class="note gal-pie">Fotos de clientas reales, publicadas con su permiso \ud83d\udc9b</p></div></div>`);
+  document.body.classList.add('pf-lock');
+  const ov=document.querySelector('.gal-ov');
+  const cerrar=()=>{ ov.remove(); document.body.classList.remove('pf-lock'); };
+  document.getElementById('gal-x').onclick=cerrar; ov.onclick=e=>{ if(e.target===ov) cerrar(); };
+  ov.querySelectorAll('[data-gcat]').forEach(b=>b.onclick=()=>galeria(b.dataset.gcat||''));
+  ov.querySelectorAll('.cmp input').forEach(r=>r.oninput=()=>r.parentNode.style.setProperty('--p', r.value+'%'));
+  ov.querySelectorAll('[data-gserv]').forEach(b=>b.onclick=()=>{ cerrar(); const id=b.dataset.gserv;
+    if(ESP && app.querySelector('.esp-head')) irAReservar(''); st.step=1;
+    if(!(id in st.sel)){ if(S(id).solo){ for(const k in st.sel) delete st.sel[k]; } else for(const k in st.sel) if(S(k).solo) delete st.sel[k]; st.sel[id]=0; }
+    st.para='yo'; render(); const sv=app.querySelector('.svc[data-id="'+id+'"]'); if(sv) sv.scrollIntoView({block:'center'}); });
+}
+function galEspHTML(r){
+  const L=r.galeria||[]; if(!L.length) return '';
+  return `<div class="egal"><h3>\ud83d\udcf8 \u00a1Tu resultado est\u00e1 en la galer\u00eda!</h3>${L.map(g=>`<div class="egrow"><span class="egf" style="background-image:url('${esc(g.foto)}')" role="img" aria-label="${esc(g.servicio)}"></span><div><b>${esc(g.servicio)}</b><span>${g.comento?'Gracias por tu comentario \ud83d\udc9b':'Contanos qu\u00e9 te pareci\u00f3: tu opini\u00f3n se muestra junto a tu foto.'}</span>
+    ${g.resena?`<a class="btn ${g.comento?'ghost':''} egbtn" href="${esc(g.resena)}">${g.comento?'Cambiar mi comentario':'Dejar mi comentario'}</a>`:''}</div></div>`).join('')}
+    <button type="button" class="espl" id="e-gal">Ver toda la galer\u00eda</button></div>`;
 }
 function paso1(){
   setTimeout(()=>{ if(perfilFalta()) perfilModal(); },0);
@@ -1516,6 +1627,7 @@ function paso1(){
   const ba=document.getElementById('b-amiga'); if(ba) ba.onclick=()=>{ st.amiga={sel:{}, nombre:'', phone:'', email:''}; st.para='amiga'; paso1(); const t=app.querySelector('.paratabs'); if(t) t.scrollIntoView({block:'start'}); };
   const bax=document.getElementById('b-amigax'); if(bax) bax.onclick=()=>{ st.amiga=null; st.para='yo'; const y=scrollY; paso1(); scrollTo(0,y); };
   const brg=document.getElementById('b-regalar'); if(brg) brg.onclick=()=>{ st.step='rg1'; render(); };
+  const bgp=document.getElementById('b-galprev'); if(bgp) bgp.onclick=()=>galeria();
   bindReco();
   const go = document.getElementById('b-go');
   if(go) go.onclick=()=>{
@@ -2004,7 +2116,7 @@ function gestionMover(){
 google.script.run.withSuccessHandler(w=>{
   const d = w.datos; RETORNO = w.retorno || null; aplicarMarca(w.marca); d.url = WEB_PAGE;
   if(location.search) history.replaceState(null, '', WEB_PAGE);
-  D=d; document.getElementById('negocio').textContent = d.negocio;
+  D=d; document.getElementById('negocio').textContent = d.negocio; botonGaleria();
   const tok = SES.get();
   const conSesion = fn => { cargando('Entrando\u2026'); google.script.run.withSuccessHandler(r=>{ if(r && r.ok){ ESP=r.espacio; fn(); } else { SES.clear(); fn(true); } }).withFailureHandler(()=>fn(true)).sesion(tok); };
   if(RETORNO && RETORNO.estado==='codigo'){ st.code=String(RETORNO.codigo||''); st.codeOpen=true; if(tok) conSesion(sin=>{ if(sin) render(); else irAReservar(st.code); }); else render(); }
