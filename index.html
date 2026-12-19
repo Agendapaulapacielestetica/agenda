@@ -1044,6 +1044,27 @@ body.oculto .dinero .ssug b{filter:blur(7px)}
 .tsc .tc.on .pz.num,.tsc .tc.now .pz.num{visibility:hidden}
 .tsc .tsc-gift{color:#C99A2E}
 @media (prefers-reduced-motion:reduce){.tsc::after,.tsc .t2,.tsc .tsc-bri,.tsc .tsc-estr{animation:none!important}.tsc .t2{clip-path:none}}
+
+.cmp{display:grid;gap:10px;margin-bottom:18px}
+.cmpk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmpk div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.cmpk b{display:block;font-family:var(--serif,Georgia),serif;font-size:1.7rem;color:var(--accent);line-height:1.1}.cmpk span{font-size:.8rem;color:var(--muted)}
+.cmpp{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:12px 14px;display:grid;gap:3px;box-shadow:var(--shadow)}
+.cmpp.pausa{border-left-color:var(--muted);opacity:.85}.cmpp small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cmpp b{font-size:1.05rem}.cmpp span{font-size:.88rem;color:var(--muted)}.cmpb{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.cmpr{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.cmph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}.cmph small{color:var(--muted);font-size:.78rem}
+.cmpl{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:.88rem}.cmpl:first-of-type{border-top:0}
+.cmpl b.v{color:#1E8A4C}
+.cmpc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:.88rem}
+.cmpc>div{display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid var(--line)}.cmpc>div:first-of-type{margin-top:6px}.cmpc i{font-style:normal;color:var(--muted)}
+.cmps{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.9rem;cursor:pointer}
+.cmps input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.cmpv .cmpas{margin:0 0 8px;font-size:.88rem}.cmpif{width:100%;height:62vh;border:1px solid var(--line);border-radius:12px;background:#F4EEE6}
+.modal.ancho{max-width:640px}
+.skf{display:grid;gap:6px;justify-items:start}.skf>span{font-weight:600;font-size:.9rem}
+.skfoto{width:110px;height:110px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.skfb{cursor:pointer}
 </style>
 
 </head>
@@ -1159,7 +1180,7 @@ function webLlamar(fn, args, ok, mal, intento){
 }
 function webRun(s, f){ return new Proxy({}, { get: (_, k) => k==='withSuccessHandler' ? h => webRun(h, f) : k==='withFailureHandler' ? h => webRun(s, h) : (...a) => webLlamar(k, a, s, f, 0) }); }
 window.google = { script: { run: webRun(null, null) } };
-function webParams(){ const q = new URLSearchParams(location.search); const p = {}; ['cod','r','c','g','me','rs','rgp','cb','ref','regalar','k','a','sello','e'].forEach(k => { if(q.has(k)) p[k] = q.get(k); }); return p; }
+function webParams(){ const q = new URLSearchParams(location.search); const p = {}; ['cod','r','c','g','me','rs','rgp','cb','ref','regalar','k','a','sello','e','cm','ct','mi','baja','f'].forEach(k => { if(q.has(k)) p[k] = q.get(k); }); return p; }
 function aplicarMarca(m){
   if(!m) return;
   const R = document.documentElement.style;
@@ -2076,6 +2097,14 @@ function final(ret){
       const m=`Hola Paula! Soy ${ret.clienta}. Tengo turno el ${cuando.toLowerCase()} y necesito reprogramarlo. \u00bfQu\u00e9 otro d\u00eda ten\u00e9s?`;
       app.innerHTML=`<div class="summary"><h2>Le avisamos a Paula</h2><p class="note">Paula ya sabe que necesit\u00e1s cambiar tu turno del ${esc(cuando.toLowerCase())}. Escribile por WhatsApp para elegir otro d\u00eda; si avis\u00e1s con 48 horas o m\u00e1s de anticipaci\u00f3n, se te devuelve la se\u00f1a.</p>
         <a class="btn wa-btn" href="${waP(m)}" target="_blank" rel="noopener">Escribirle por WhatsApp</a></div>`; return;
+    }
+    if(ret.estado==='interes'){
+      app.innerHTML=`<div class="summary"><h2>\u00a1Listo${ret.nombre?', '+esc(ret.nombre):''}! \ud83d\udc9b</h2><p class="note">Paula ya sabe que te interesa <b>${esc(ret.producto)}</b>. Te lo aparta para tu pr\u00f3ximo turno, o te escribe por WhatsApp.</p><button class="btn" type="button" id="b-int-res">Reservar un turno</button></div>`;
+      document.getElementById('b-int-res').onclick=()=>{ st.step=1; render(); }; return;
+    }
+    if(ret.estado==='baja'){
+      app.innerHTML=`<div class="summary"><h2>Listo${ret.nombre?', '+esc(ret.nombre):''}</h2><p class="note">No vas a recibir m\u00e1s novedades. Los correos de tus turnos (confirmaciones y recordatorios) te siguen llegando.</p><button class="btn ghost" type="button" id="b-baja-res">Ir a la agenda</button></div>`;
+      document.getElementById('b-baja-res').onclick=()=>{ st.step=1; render(); }; return;
     }
     if(ret.estado==='asistencia-cerrada'){
       app.innerHTML=`<div class="summary"><h2>Este turno ya no est\u00e1 activo</h2><p class="note">Si ten\u00e9s dudas, escribinos por WhatsApp al ${esc(D.whatsapp)}.</p></div>`; return;
