@@ -1138,6 +1138,20 @@ fieldset.sexo{border:0;padding:0;margin:0 0 2px;min-width:0}fieldset.sexo legend
 .nvpub .nvpk{margin:12px 0}.nvgasto{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}.nvgasto label{flex:1 1 200px;margin:0;display:grid;gap:6px;font-size:.85rem;color:var(--muted)}.nvgasto .aju input{width:100%}
 .nvcosto{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#EEF7F1;color:#1E5E3B;font-size:.9rem}
 @media (min-width:760px){.nvk,.nvpk{grid-template-columns:repeat(4,minmax(0,1fr))}.nvdos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nvdos .nvc{margin-bottom:12px}}
+
+.conocio .sxo{flex:0 1 auto}.conocio .sxo span{padding:10px 13px;white-space:normal}
+.cnhint{margin:8px 0 0;font-size:.8rem;color:#1E8A4C;line-height:1.4}
+
+.nvsplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.nvbx{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);min-width:0}
+.nvbx.nvn{border-top:4px solid var(--accent)}.nvbx.nvy{border-top:4px solid #4B5563}
+.nvbt{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:6px}.nvn .nvbt{color:var(--accent)}.nvy .nvbt{color:#4B5563}
+.nvbx>b{display:block;font-family:var(--serif,Georgia),serif;font-size:2rem;line-height:1}.nvn>b{color:var(--accent)}.nvy>b{color:#4B5563}
+.nvbx>small{display:block;color:var(--muted);font-size:.76rem;margin:2px 0 6px}
+.nvln{display:flex;justify-content:space-between;gap:6px;font-size:.8rem;padding:5px 0;border-top:1px solid var(--line)}.nvln b.up{color:#1E8A4C}.nvln b.dn{color:#B4532A}
+.nvleg{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.82rem}.nvleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.nvpl{display:grid;grid-template-columns:14px minmax(0,108px) 1fr 40px;gap:8px;align-items:center;padding:5px 0;font-size:.86rem}.nvpl>i{width:12px;height:12px;border-radius:4px}.nvpl>b{text-align:right}.nvpl>span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvst{display:flex;flex-direction:column-reverse;align-items:center;width:68%;max-width:46px}.nvst i{display:block;width:100%}.nvst i:last-child{border-radius:6px 6px 0 0}
 </style>
 
 </head>
@@ -1537,6 +1551,18 @@ function nacHTML(px, cumple, anio){
   return `<div class="cumple"><span class="lbl">Fecha de nacimiento</span>
     <div class="bday nac"><select id="${px}-bd" required aria-label="D\u00eda"><option value="">D\u00eda</option>${Array.from({length:31},(_,i)=>`<option ${+cm[1]===i+1?'selected':''}>${i+1}</option>`).join('')}</select><select id="${px}-bm" required aria-label="Mes"><option value="">Mes</option>${MESL.map((m,i)=>`<option value="${i+1}" ${+cm[0]===i+1?'selected':''}>${m}</option>`).join('')}</select><select id="${px}-by" required aria-label="A\u00f1o"><option value="">A\u00f1o</option>${Array.from({length:81},(_,i)=>y-10-i).map(a=>`<option ${+anio===a?'selected':''}>${a}</option>`).join('')}</select></div></div>`;
 }
+const CONOCIO=[['instagram','Instagram'],['facebook','Facebook'],['tiktok','TikTok'],['google','Google'],['amiga','Me la recomend\u00f3 una amiga'],['local','Pas\u00e9 por el local'],['otro','Otro']];
+function conocioAuto(){ try{
+  const ua=navigator.userAgent||'', ref=document.referrer||'';
+  if(/Instagram/i.test(ua) || /instagram\.com/i.test(ref) || ORIGEN==='ig') return 'instagram';
+  if(/FBAN|FBAV|FB_IAB|FBIOS/.test(ua) || /facebook\.com|fb\.me/i.test(ref) || ORIGEN==='fb') return 'facebook';
+  if(/musical_ly|Bytedance|TikTok/i.test(ua) || /tiktok\.com/i.test(ref) || ORIGEN==='tiktok') return 'tiktok';
+  if(/google\./i.test(ref)) return 'google';
+}catch(e){} return ''; }
+function conocioHTML(px, v){
+  const auto=conocioAuto(), sel=v||auto, nom=(CONOCIO.find(x=>x[0]===auto)||[])[1];
+  return `<fieldset class="sexo conocio"><legend class="lbl">\u00bfC\u00f3mo nos conociste?</legend><div class="sxw">${CONOCIO.map(([k,l])=>`<label class="sxo"><input type="radio" name="${px}-cn" value="${k}" ${sel===k?'checked':''} required><span>${l}</span></label>`).join('')}</div>${auto&&!v?`<p class="cnhint">\u2713 Marcamos ${esc(nom)} porque entraste desde ah\u00ed. Si no es as\u00ed, cambialo.</p>`:''}</fieldset>`;
+}
 function sexoHTML(px, sexo){
   return `<fieldset class="sexo"><legend class="lbl">Sos</legend><div class="sxw">${[['mujer','Mujer'],['hombre','Hombre'],['otro','Prefiero no decir']].map(([v,l])=>`<label class="sxo"><input type="radio" name="${px}-sx" value="${v}" ${sexo===v?'checked':''} required><span>${l}</span></label>`).join('')}</div></fieldset>`;
 }
@@ -1805,6 +1831,7 @@ function gate(){
         ${nacHTML('r', st.cumple, st.anio)}
         ${sexoHTML('r', st.sexo)}
         ${lugarHTML('r', st.barrio, st.localidad)}
+        ${conocioHTML('r', st.conocio)}
         <label for="r-pw">Cre\u00e1 tu contrase\u00f1a <span class="note">(m\u00ednimo 6)</span><span class="pwrow"><input id="r-pw" name="new-password" type="password" required minlength="6" autocomplete="new-password" placeholder="Para entrar la pr\u00f3xima vez">${ojo('r-pw')}</span></label>
         <label class="check recuerda" for="r-rec"><input id="r-rec" type="checkbox" checked> Mantener la sesi\u00f3n iniciada en este celular</label>
         <p class="note">Usamos tus datos solo para tus turnos y para mandarte tu regalo de cumplea\u00f1os \ud83c\udf82</p>
@@ -1815,13 +1842,15 @@ function gate(){
     document.getElementById('gr').onsubmit=e=>{ e.preventDefault();
       const v=id=>document.getElementById(id).value.trim();
       st.name=v('r-n'); st.phone=rp.value; st.email=v('r-e'); const pf=leerPerfil('r'); st.cumple=pf.cumple; st.anio=pf.anio; st.barrio=pf.barrio; st.localidad=pf.localidad; st.sexo=pf.sexo;
+      const cnEl=document.querySelector('input[name="r-cn"]:checked'); st.conocio=cnEl?cnEl.value:'';
       if(st.name.split(/\s+/).length<2){ error({message:'Pon\u00e9 tu nombre y apellido.'}); document.getElementById('r-n').focus(); return; }
       if(pf.err){ error({message:pf.err}); return; }
+      if(!st.conocio){ error({message:'Contanos c\u00f3mo nos conociste.'}); return; }
       const recordar=document.getElementById('r-rec').checked; const clave=document.getElementById('r-pw').value;
       if(clave.length<6){ error({message:'La contrase\u00f1a tiene que tener al menos 6 caracteres.'}); document.getElementById('r-pw').focus(); return; }
       const b=document.getElementById('r-go'); b.disabled=true; b.textContent='Guardando\u2026';
       google.script.run.withSuccessHandler(r=>{ if(r && r.existe){ st.gate={modo:'tel', err:r.msg, recordar}; gate(); return; } if(r.token) SES.set(r.token, recordar); st.reco=r; st.name=r.nombre; st.tieneCumple=true; st.gate=null; st.recoAviso=r.yaExistia?'ya':'nueva'; paso1(); window.scrollTo(0,0); })
-        .withFailureHandler(e=>{ b.disabled=false; b.textContent='Registrarme y elegir servicio'; error(e); }).registrarClienta({nombre:st.name, telefono:st.phone, email:st.email, cumple:st.cumple, anio:st.anio, barrio:st.barrio, localidad:st.localidad, sexo:st.sexo, ref:st.ref, origen:ORIGEN, recordar, clave});
+        .withFailureHandler(e=>{ b.disabled=false; b.textContent='Registrarme y elegir servicio'; error(e); }).registrarClienta({nombre:st.name, telefono:st.phone, email:st.email, cumple:st.cumple, anio:st.anio, barrio:st.barrio, localidad:st.localidad, sexo:st.sexo, conocio:st.conocio, ref:st.ref, origen:ORIGEN, recordar, clave});
     };
   } else {
     app.innerHTML = gateCab()+`<div class="gate"><div class="hola">\u00a1Hola! \ud83d\udc4b</div><p class="sub">Para reservar tu turno, entr\u00e1 a tu cuenta o registrate. Es una sola vez: despu\u00e9s qued\u00e1s adentro en tu celular.</p>
