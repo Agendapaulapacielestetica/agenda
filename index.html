@@ -623,6 +623,13 @@ button.pill.cobrado{border:0;cursor:pointer;font-family:var(--body)}
 .amigabox{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1.5px dashed var(--accent-2);border-radius:16px;padding:12px 14px;margin:14px 0 0;cursor:pointer}
 .amigabox.on{border-style:solid;background:var(--accent-soft);cursor:default}
 .amigabox.gift{border-color:#C99A2E;background:#FFF9EC}
+.amigabox.acompsel{flex-wrap:wrap}
+.acompopt{display:block;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer;font:inherit;color:inherit}
+.acompopt:hover{border-color:var(--accent)}
+.acompopt b{display:block;font-size:.92rem}
+.acompopt small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.amaut{margin-top:8px}
+.pill.menorp{background:var(--accent-soft);color:#9a4b12}
 .amigabox .ai{font-size:1.7rem;line-height:1}
 .amigabox>span:nth-child(2){flex:1;display:grid;gap:2px}.amigabox b{font-size:.92rem}.amigabox small{font-size:.8rem;color:var(--muted);line-height:1.4}
 .amigabox .mas{font-size:1.4rem;color:var(--accent);font-weight:700}
@@ -1150,8 +1157,10 @@ fieldset.sexo{border:0;padding:0;margin:0 0 2px;min-width:0}fieldset.sexo legend
 .nvbx>small{display:block;color:var(--muted);font-size:.76rem;margin:2px 0 6px}
 .nvln{display:flex;justify-content:space-between;gap:6px;font-size:.8rem;padding:5px 0;border-top:1px solid var(--line)}.nvln b.up{color:#1E8A4C}.nvln b.dn{color:#B4532A}
 .nvleg{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.82rem}.nvleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.nvpl{display:grid;grid-template-columns:14px minmax(0,108px) 1fr 40px;gap:8px;align-items:center;padding:5px 0;font-size:.86rem}.nvpl>i{width:12px;height:12px;border-radius:4px}.nvpl>b{text-align:right}.nvpl>span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvpl{display:grid;grid-template-columns:14px minmax(0,132px) 1fr 40px;gap:8px;align-items:center;padding:5px 0;font-size:.86rem}.nvpl>i{width:12px;height:12px;border-radius:4px}.nvpl>b{text-align:right}.nvpl>span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nvst{display:flex;flex-direction:column-reverse;align-items:center;width:68%;max-width:46px}.nvst i{display:block;width:100%}.nvst i:last-child{border-radius:6px 6px 0 0}
+.nvpl .stbar{display:block;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.nvpl .stbar i{display:block;height:100%;border-radius:99px}
+.nvln b{white-space:nowrap}
 </style>
 
 </head>
@@ -1700,6 +1709,7 @@ function cur(sel){
 }
 
 const conAmiga = () => !!(st.amiga && Object.keys(st.amiga.sel).length);
+const acompNom = () => (st.amiga && st.amiga.nombre && st.amiga.nombre.split(' ')[0]) || 'tu acompa\u00f1ante';
 const curB = () => cur(st.amiga ? st.amiga.sel : {});
 const senaYo = () => { const v=qv(); return v ? v.sena : cur().senaPesos; };
 const qa = () => (st.q && st.q.amiga) || null;
@@ -1711,7 +1721,7 @@ const iniB = () => st.time + cur().d + (D.margen||0);
 function amigaFilas(){
   if(!conAmiga()) return '';
   const b = curB();
-  return `<div class="row"><span>${st.pago==='total'?'Total de tu amiga':'Se\u00f1a de tu amiga'}</span><span>${fmt$(pagoB())}</span></div><div class="row total"><span>Total a transferir ahora</span><span>${fmt$(senaTot())}</span></div>`;
+  return `<div class="row"><span>${(st.pago==='total'?'Total de ':'Se\u00f1a de ')+esc(acompNom())}</span><span>${fmt$(pagoB())}</span></div><div class="row total"><span>Total a transferir ahora</span><span>${fmt$(senaTot())}</span></div>`;
 }
 function render(){
   if(st.step==='rg1') return regalar1();
@@ -1916,7 +1926,7 @@ function paso1(){
   const c = cur(); const n = c.items.length;
   const SEL = st.amiga && st.para==='amiga' ? st.amiga.sel : st.sel;
   const cb = curB(); const m = st.amiga ? cb.items.length : 0;
-  const tabs = st.amiga ? `<div class="paratabs" role="tablist"><button type="button" role="tab" data-para="yo" aria-selected="${st.para!=='amiga'}">Para vos <small>${n?'('+n+')':''}</small></button><button type="button" role="tab" data-para="amiga" aria-selected="${st.para==='amiga'}">Para tu amiga <small>${m?'('+m+')':''}</small></button></div>` : '';
+  const tabs = st.amiga ? `<div class="paratabs" role="tablist"><button type="button" role="tab" data-para="yo" aria-selected="${st.para!=='amiga'}">Para vos <small>${n?'('+n+')':''}</small></button><button type="button" role="tab" data-para="amiga" aria-selected="${st.para==='amiga'}">Para ${esc(acompNom())} <small>${m?'('+m+')':''}</small></button></div>` : '';
   app.innerHTML = stepsBar(1)+(st.refNombre?`<div class="refban">\ud83d\udc9b <span>Te recomend\u00f3 <b>${esc(st.refNombre)}</b>. \u00a1Bienvenida!</span></div>`:'')+recoHTML()+(st.code&&!st.q?`<div class="ticket gift" style="margin:0 0 16px"><div class="tl"><b>\ud83c\udf81</b><small>Regalo</small></div><div class="tr"><div><span class="code">${esc(st.code)}</span><small>Tu c\u00f3digo ya est\u00e1 cargado: se aplica al confirmar tus datos.</small></div></div></div>`:'')+`<h2>\u00bfQu\u00e9 te quer\u00e9s hacer?</h2><p class="sub">Pod\u00e9s elegir uno o varios servicios. El tiempo del turno se calcula solo.</p>
     ${tabs}<div class="svcs">${groups.map(g=>`<div class="grouplabel">${esc(g)}</div>`+D.servicios.filter(s=>s.cat===g).map(s=>{
       const on = s.id in SEL; const oi = SEL[s.id]||0;
@@ -1925,11 +1935,16 @@ function paso1(){
       ${s.opciones.length && on ? `<div class="opts" role="radiogroup" aria-label="Tiempo para ${esc(s.nombre)}"><small>\u00bfCu\u00e1l es tu caso?</small>${s.opciones.map((o,i)=>`<button class="opt" role="radio" aria-checked="${i===oi}" data-id="${esc(s.id)}" data-o="${i}">${esc(o[0])} \u00b7 ${durTxt(o[1])}</button>`).join('')}</div>`:''}</div>`}).join('')+(st.para!=='amiga'?prodsDisp().filter(p=>S(p.con).cat===g).map(p=>prodOferta(p)).join(''):'')).join('')}</div>
     ${(X=>X.length?`<div class="pextra"><h3>\ud83d\udecd\ufe0f Para llevarte</h3>${X.map(x=>prodOferta(x.p,x)).join('')}</div>`:'')(prodsExtra())}
     ${antesDespues()}
-    ${D.conAmiga ? (st.amiga ? `<div class="amigabox on"><span class="ai">\ud83d\udc6f</span><span><b>Ven\u00eds con una amiga</b><small>Eleg\u00ed en <b>"Para tu amiga"</b> lo que se hace ella. Sus turnos van uno despu\u00e9s del otro y pag\u00e1s una sola transferencia.</small></span><button type="button" class="lnk" id="b-amigax">Quitar</button></div>`
-      : `<button type="button" class="amigabox" id="b-amiga"><span class="ai">\ud83d\udc6f</span><span><b>\u00bfVen\u00eds con una amiga o familiar?</b><small>Reserv\u00e1 los dos turnos seguidos y pag\u00e1 todo junto en un solo pago.</small></span><span class="mas">+</span></button>`) : ''}
+    ${D.conAmiga ? (
+      st.amiga ? `<div class="amigabox on"><span class="ai">${st.amiga.tipo==='menor'?'\ud83e\uddd2':'\ud83d\udc6f'}</span><span><b>Ven\u00eds con ${st.amiga.tipo==='menor'?'un menor a tu cargo':'una amiga'}</b><small>Eleg\u00ed en <b>"Para ${esc(acompNom())}"</b> sus servicios. Los turnos van uno despu\u00e9s del otro y pag\u00e1s una sola transferencia.</small></span><button type="button" class="lnk" id="b-amigax">Quitar</button></div>`
+      : st.elegirAcomp ? `<div class="amigabox on acompsel"><span class="ai">\ud83d\udc6f</span><b style="flex:1">\u00bfC\u00f3mo viene tu acompa\u00f1ante?</b>
+          <button type="button" class="acompopt" id="b-acadu"><b>\ud83d\udc69 Es mayor y tiene su celular</b><small>Carga sus datos y arma su propia cuenta.</small></button>
+          <button type="button" class="acompopt" id="b-acmen"><b>\ud83e\uddd2 Viene bajo mi cuenta (ej.: mi hija)</b><small>Nombre, apellido y edad. Queda en tu ficha, con tu contacto.</small></button>
+          <button type="button" class="lnk" id="b-acx">Cancelar</button></div>`
+      : `<button type="button" class="amigabox" id="b-amiga"><span class="ai">\ud83d\udc6f</span><span><b>\u00bfVen\u00eds con alguien?</b><small>Reserv\u00e1 los dos turnos seguidos y pag\u00e1 todo junto en un solo pago.</small></span><span class="mas">+</span></button>`) : ''}
     ${D.regalar ? `<button type="button" class="amigabox gift" id="b-regalar"><span class="ai">\ud83c\udf81</span><span><b>\u00bfQuer\u00e9s regalar un servicio?</b><small>Compr\u00e1 una tarjeta regalo y mand\u00e1sela por WhatsApp.</small></span><span class="mas">\u203a</span></button>` : ''}
     <div class="cartbar" ${n||m?'':'hidden'}>
-      ${st.amiga ? `<div class="cartinfo"><b>Vos: ${n||'\u2014'} \u00b7 Tu amiga: ${m||'\u2014'}</b><span>${n&&m?durTxt(c.d+cb.d)+' en total \u00b7 se\u00f1as '+fmt$(c.senaPesos+cb.senaPesos):m?'Eleg\u00ed tambi\u00e9n lo tuyo':'Eleg\u00ed lo de tu amiga'}</span></div>`
+      ${st.amiga ? `<div class="cartinfo"><b>Vos: ${n||'\u2014'} \u00b7 ${esc(acompNom())}: ${m||'\u2014'}</b><span>${n&&m?durTxt(c.d+cb.d)+' en total \u00b7 se\u00f1as '+fmt$(c.senaPesos+cb.senaPesos):m?'Eleg\u00ed tambi\u00e9n lo tuyo':'Eleg\u00ed lo de '+esc(acompNom())}</span></div>`
       : `<div class="cartinfo"><b>${n} servicio${n>1?'s':''} \u00b7 ${durTxt(c.d)}</b><span>${c.usd?'USD '+c.p:fmt$(c.p)} \u00b7 se\u00f1a ${c.senaTxt}${prodsTotal()?` <span class="prodc">\u00b7 +${fmt$(prodsTotal())} s\u00e9rum en el local</span>`:''}</span></div>`}
       <button class="btn" id="b-go">Elegir d\u00eda y hora</button>
     </div>
@@ -1943,14 +1958,17 @@ function paso1(){
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{SEL[b.dataset.id]=+b.dataset.o; const y=scrollY; paso1(); scrollTo(0,y);});
   app.querySelectorAll('[data-prod]').forEach(b=>b.onclick=()=>{ const id=b.dataset.prod; if(st.prods[id]) delete st.prods[id]; else st.prods[id]=1; const y=scrollY; paso1(); scrollTo(0,y); });
   app.querySelectorAll('[data-para]').forEach(b=>b.onclick=()=>{ st.para=b.dataset.para; const y=scrollY; paso1(); scrollTo(0,y); });
-  const ba=document.getElementById('b-amiga'); if(ba) ba.onclick=()=>{ st.amiga={sel:{}, nombre:'', phone:'', email:''}; st.para='amiga'; paso1(); const t=app.querySelector('.paratabs'); if(t) t.scrollIntoView({block:'start'}); };
-  const bax=document.getElementById('b-amigax'); if(bax) bax.onclick=()=>{ st.amiga=null; st.para='yo'; const y=scrollY; paso1(); scrollTo(0,y); };
+  const ba=document.getElementById('b-amiga'); if(ba) ba.onclick=()=>{ st.elegirAcomp=true; const y=scrollY; paso1(); scrollTo(0,y); };
+  const bacx=document.getElementById('b-acx'); if(bacx) bacx.onclick=()=>{ st.elegirAcomp=false; const y=scrollY; paso1(); scrollTo(0,y); };
+  const bad=document.getElementById('b-acadu'); if(bad) bad.onclick=()=>{ st.elegirAcomp=false; st.amiga={tipo:'adulta', sel:{}, nombre:'', phone:'', email:''}; st.para='amiga'; paso1(); const t=app.querySelector('.paratabs'); if(t) t.scrollIntoView({block:'start'}); };
+  const bam=document.getElementById('b-acmen'); if(bam) bam.onclick=()=>{ st.elegirAcomp=false; st.amiga={tipo:'menor', sel:{}, nombre:'', apellido:'', edad:'', autoriza:false}; st.para='amiga'; paso1(); const t=app.querySelector('.paratabs'); if(t) t.scrollIntoView({block:'start'}); };
+  const bax=document.getElementById('b-amigax'); if(bax) bax.onclick=()=>{ st.amiga=null; st.elegirAcomp=false; st.para='yo'; const y=scrollY; paso1(); scrollTo(0,y); };
   const brg=document.getElementById('b-regalar'); if(brg) brg.onclick=()=>{ st.step='rg1'; render(); };
   const bgp=document.getElementById('b-galprev'); if(bgp) bgp.onclick=()=>galeria();
   bindReco();
   const go = document.getElementById('b-go');
   if(go) go.onclick=()=>{
-    if(st.amiga && !m){ st.para='amiga'; paso1(); error({message:'Eleg\u00ed qu\u00e9 se hace tu amiga (o toc\u00e1 "Quitar" si ven\u00eds sola).'}); return; }
+    if(st.amiga && !m){ st.para='amiga'; paso1(); error({message:'Eleg\u00ed qu\u00e9 se hace '+acompNom()+' (o toc\u00e1 "Quitar" si ven\u00eds sola).'}); return; }
     if(st.amiga && !n){ st.para='yo'; paso1(); error({message:'Eleg\u00ed tambi\u00e9n qu\u00e9 te hac\u00e9s vos.'}); return; }
     if(st.q && st.q.cod) st.code = st.q.cod.codigo; st.q=null; st.pago='sena'; st.sxVisto=false; cargando('Buscando horarios libres\u2026');
     google.script.run.withSuccessHandler(a=>{a.diasTodos=a.dias.filter(d=>!d.cerrado).map(d=>d.fecha); st.avail=a; st.day=null; st.step=2; render();})
@@ -1969,7 +1987,7 @@ function paso2(){
     <span class="note">${nServ>1?'Prob\u00e1 quitando alg\u00fan servicio (lo pod\u00e9s reservar en otro turno) o anotate en la lista de espera.':'Anotate en la lista de espera y te avisamos por correo si se libera un lugar.'}</span>
     ${nServ>1?'<button class="btn ghost" id="b-quitar" type="button" style="margin-top:8px">Cambiar servicios</button>':''}</div>`;
   app.innerHTML = `<button class="back" id="b-back">\u2190 Cambiar servicios</button>`+stepsBar(2)+
-    `<h2>Eleg\u00ed d\u00eda y hora</h2><p class="sub">${conAmiga()?`Vos: ${esc(c.n)} \u00b7 tu amiga: ${esc(curB().n)} \u00b7 <b>las dos juntas, ${durTxt(st.avail.dur)}</b>. La hora que elijas es la de tu turno; el de tu amiga sigue despu\u00e9s.`:`${esc(c.n)} \u00b7 <b>tu turno dura ${durTxt(c.d)}</b>. Solo te mostramos horarios donde tu turno entra completo.`}</p>
+    `<h2>Eleg\u00ed d\u00eda y hora</h2><p class="sub">${conAmiga()?`Vos: ${esc(c.n)} \u00b7 ${esc(acompNom())}: ${esc(curB().n)} \u00b7 <b>los dos juntos, ${durTxt(st.avail.dur)}</b>. La hora que elijas es la de tu turno; el de ${esc(acompNom())} sigue despu\u00e9s.`:`${esc(c.n)} \u00b7 <b>tu turno dura ${durTxt(c.d)}</b>. Solo te mostramos horarios donde tu turno entra completo.`}</p>
     ${aviso}
     ${daysNav(`<div class="days">${dias.map(d=>dayBtn(d, st.day)).join('')}</div>`)}
     ${fd&&!dia.cerrado&&!sinLugar?`<h3>Horarios libres \u00b7 ${DIAS[fd.getDay()]} ${fd.getDate()} de ${MESL[fd.getMonth()]}</h3>`:''}
@@ -2008,12 +2026,18 @@ function paso3(){
       <label for="in-phone">Celular (WhatsApp)<input id="in-phone" required inputmode="tel" pattern="09[0-9]{7}" title="9 n\u00fameros, empezando con 09" value="${esc(st.phone)}" placeholder="099123456"></label>`}
       <div class="cumple" id="bdbox" ${st.tieneCumple===true?'hidden':''}><span class="lbl">Fecha de cumplea\u00f1os <span class="note">(d\u00eda y mes \u00b7 se pide una sola vez)</span></span>
         <div class="bday"><select id="in-bd" aria-label="D\u00eda de cumplea\u00f1os" ${st.tieneCumple===true?'':'required'}><option value="">D\u00eda</option>${Array.from({length:31},(_,i)=>`<option ${st.cumple&&+st.cumple.slice(3)===i+1?'selected':''}>${i+1}</option>`).join('')}</select><select id="in-bm" aria-label="Mes de cumplea\u00f1os" ${st.tieneCumple===true?'':'required'}><option value="">Mes</option>${MESL.map((m,i)=>`<option value="${i+1}" ${st.cumple&&+st.cumple.slice(0,2)===i+1?'selected':''}>${m}</option>`).join('')}</select></div></div>
-      ${conAmiga()?`<fieldset class="amigaf"><legend>\ud83d\udc6f Datos de tu amiga</legend>
+      ${conAmiga()?(st.amiga.tipo==='menor'?`<fieldset class="amigaf"><legend>\ud83e\uddd2 Datos de quien te acompa\u00f1a</legend>
+        <p class="note" style="margin:-2px 0 6px">Viene bajo tu cuenta, con tu mismo correo y celular.</p>
+        <label for="in-an">Nombre<input id="in-an" required autocomplete="off" value="${esc(st.amiga.nombre)}" placeholder="Ej.: Sof\u00eda"></label>
+        <label for="in-asur">Apellido<input id="in-asur" required autocomplete="off" value="${esc(st.amiga.apellido||'')}" placeholder="Ej.: G\u00f3mez"></label>
+        <label for="in-aed">Edad<input id="in-aed" required inputmode="numeric" pattern="[0-9]{1,2}" title="Edad en a\u00f1os" value="${esc(st.amiga.edad||'')}" placeholder="Ej.: 12"></label>
+        <label class="check amaut" for="in-aut"><input id="in-aut" type="checkbox" required ${st.amiga.autoriza?'checked':''}> Soy responsable del menor y autorizo el servicio</label></fieldset>`
+      :`<fieldset class="amigaf"><legend>\ud83d\udc6f Datos de tu amiga</legend>
         <label for="in-an">Nombre y apellido<input id="in-an" required autocomplete="off" value="${esc(st.amiga.nombre)}" placeholder="Ej.: Sof\u00eda G\u00f3mez"></label>
         <label for="in-ap">Celular (WhatsApp)<input id="in-ap" required inputmode="tel" pattern="09[0-9]{7}" title="9 n\u00fameros, empezando con 09" value="${esc(st.amiga.phone)}" placeholder="099123456"></label>
         <label for="in-ae">Correo electr\u00f3nico <span class="note">(le llega su confirmaci\u00f3n)</span><input id="in-ae" type="email" required autocomplete="off" value="${esc(st.amiga.email)}" placeholder="sofia@gmail.com"></label>
         <div class="cumple"><span class="lbl">Su cumplea\u00f1os <span class="note">(d\u00eda y mes)</span></span>
-          <div class="bday"><select id="in-abd" required aria-label="D\u00eda del cumplea\u00f1os de tu amiga"><option value="">D\u00eda</option>${Array.from({length:31},(_,i)=>`<option ${st.amiga.cumple&&+st.amiga.cumple.slice(3)===i+1?'selected':''}>${i+1}</option>`).join('')}</select><select id="in-abm" required aria-label="Mes del cumplea\u00f1os de tu amiga"><option value="">Mes</option>${MESL.map((m,i)=>`<option value="${i+1}" ${st.amiga.cumple&&+st.amiga.cumple.slice(0,2)===i+1?'selected':''}>${m}</option>`).join('')}</select></div></div></fieldset>`:''}
+          <div class="bday"><select id="in-abd" required aria-label="D\u00eda del cumplea\u00f1os de tu amiga"><option value="">D\u00eda</option>${Array.from({length:31},(_,i)=>`<option ${st.amiga.cumple&&+st.amiga.cumple.slice(3)===i+1?'selected':''}>${i+1}</option>`).join('')}</select><select id="in-abm" required aria-label="Mes del cumplea\u00f1os de tu amiga"><option value="">Mes</option>${MESL.map((m,i)=>`<option value="${i+1}" ${st.amiga.cumple&&+st.amiga.cumple.slice(0,2)===i+1?'selected':''}>${m}</option>`).join('')}</select></div></div></fieldset>`):''}
       <div class="policy">${esc(D.politica)}</div>
       <label class="check" for="in-ok"><input id="in-ok" type="checkbox" required ${st.acepto?'checked':''}> Le\u00ed y acepto la pol\u00edtica de reservas y cancelaciones</label>
       <button class="btn" type="submit">${conAmiga()?'Continuar al pago de las se\u00f1as':qv()&&st.q.cod&&qv().sena===0?'Confirmar mi turno':'Continuar al pago de la se\u00f1a'}</button>
@@ -2024,8 +2048,12 @@ function paso3(){
   pi.addEventListener('input',()=>{pi.value=pi.value.replace(/\D/g,'').slice(0,9)});
   const guardar = () => { st.acepto=document.getElementById('in-ok').checked; st.name=document.getElementById('in-name').value.trim(); st.email=document.getElementById('in-email').value.trim(); st.phone=pi.value;
     const bd=document.getElementById('in-bd'), bm=document.getElementById('in-bm'); st.cumple = (!document.getElementById('bdbox').hidden && bd.value && bm.value) ? String(bm.value).padStart(2,'0')+'-'+String(bd.value).padStart(2,'0') : '';
-    if(conAmiga()){ st.amiga.nombre=document.getElementById('in-an').value.trim(); st.amiga.phone=document.getElementById('in-ap').value.replace(/\D/g,'').slice(0,9); st.amiga.email=document.getElementById('in-ae').value.trim(); const abd=document.getElementById('in-abd'), abm=document.getElementById('in-abm'); st.amiga.cumple=(abd.value&&abm.value)?String(abm.value).padStart(2,'0')+'-'+String(abd.value).padStart(2,'0'):''; } };
+    if(conAmiga()){
+      if(st.amiga.tipo==='menor'){ const an=document.getElementById('in-an'); if(an){ st.amiga.nombre=an.value.trim(); st.amiga.apellido=document.getElementById('in-asur').value.trim(); st.amiga.edad=document.getElementById('in-aed').value.replace(/\D/g,'').slice(0,2); st.amiga.autoriza=document.getElementById('in-aut').checked; } }
+      else { st.amiga.nombre=document.getElementById('in-an').value.trim(); st.amiga.phone=document.getElementById('in-ap').value.replace(/\D/g,'').slice(0,9); st.amiga.email=document.getElementById('in-ae').value.trim(); const abd=document.getElementById('in-abd'), abm=document.getElementById('in-abm'); st.amiga.cumple=(abd.value&&abm.value)?String(abm.value).padStart(2,'0')+'-'+String(abd.value).padStart(2,'0'):''; }
+    } };
   const ap=document.getElementById('in-ap'); if(ap) ap.addEventListener('input',()=>{ap.value=ap.value.replace(/\D/g,'').slice(0,9)});
+  const aed=document.getElementById('in-aed'); if(aed) aed.addEventListener('input',()=>{aed.value=aed.value.replace(/\D/g,'').slice(0,2)});
   const verCumple = () => { if(!/^09[0-9]{7}$/.test(pi.value)){ return; } google.script.run.withSuccessHandler(t=>{ st.tieneCumple=!!t; const b=document.getElementById('bdbox'); if(b){ b.hidden=!!t; b.querySelectorAll('select').forEach(x=>x.required=!t); } }).tieneCumple(pi.value); };
   pi.addEventListener('change', verCumple); pi.addEventListener('input', ()=>{ if(pi.value.length===9) verCumple(); });
   if(st.tieneCumple===null && pi.value.length===9) verCumple();
@@ -2038,7 +2066,13 @@ function paso3(){
   if(st.code && !st.q && !st.codeErr) { guardar(); aplicarCodigo(); }
   document.getElementById('f').onsubmit=e=>{e.preventDefault();
     guardar();
-    if(conAmiga() && st.amiga.nombre.split(/\s+/).length<2){ error({message:'Pon\u00e9 el nombre y apellido de tu amiga.'}); document.getElementById('in-an').focus(); return; }
+    if(conAmiga()){
+      if(st.amiga.tipo==='menor'){
+        if(!st.amiga.nombre || !st.amiga.apellido){ error({message:'Pon\u00e9 el nombre y el apellido del menor.'}); document.getElementById('in-an').focus(); return; }
+        const ed=parseInt(st.amiga.edad,10); if(!(ed>=0 && ed<18)){ error({message:'Pon\u00e9 la edad del menor (de 0 a 17 a\u00f1os).'}); document.getElementById('in-aed').focus(); return; }
+        if(!st.amiga.autoriza){ error({message:'Marc\u00e1 que sos responsable del menor y autoriz\u00e1s el servicio.'}); document.getElementById('in-aut').focus(); return; }
+      } else if(st.amiga.nombre.split(/\s+/).length<2){ error({message:'Pon\u00e9 el nombre y apellido de tu amiga.'}); document.getElementById('in-an').focus(); return; }
+    }
     cargando('Preparando el pago\u2026');
     google.script.run.withSuccessHandler(r=>{
       if(!r.ok){ st.q=null; st.codeErr=r.msg; st.step=3; render(); return; }
@@ -2046,14 +2080,17 @@ function paso3(){
       const seguir = () => { if((r.cod || r.sorpresa) && r.sena.sena===0 && !conAmiga()){ reservarDirecto(); return; } st.step=4; render(); };
       if(r.sorpresa && !st.sxVisto){ st.step=4; if(r.sena.sena!==0) render(); else cargando('Preparando tu regalo\u2026'); (r.sorpresa.tipo==='sellos'?tarjetaModal:sorpresaModal)(seguir); return; }
       seguir();
-    }).withFailureHandler(e=>{st.step=3; render(); error(e);}).cotizarReserva(cur().items, st.q&&st.q.cod?st.q.cod.codigo:'', st.phone, st.email, st.day, conAmiga()?curB().items:null, conAmiga()?st.amiga.phone:'');
+    }).withFailureHandler(e=>{st.step=3; render(); error(e);}).cotizarReserva(cur().items, st.q&&st.q.cod?st.q.cod.codigo:'', st.phone, st.email, st.day, conAmiga()?curB().items:null, conAmiga()?(st.amiga.tipo==='menor'?'':st.amiga.phone):'', conAmiga()?st.amiga.tipo:'');
   };
 }
 
 function capturarDatos(){
   const n=document.getElementById('in-name'); if(!n) return;
   st.name=n.value.trim(); st.email=document.getElementById('in-email').value.trim(); st.phone=document.getElementById('in-phone').value; st.acepto=document.getElementById('in-ok').checked;
-  if(conAmiga() && document.getElementById('in-an')){ st.amiga.nombre=document.getElementById('in-an').value.trim(); st.amiga.phone=document.getElementById('in-ap').value; st.amiga.email=document.getElementById('in-ae').value.trim(); const abd=document.getElementById('in-abd'), abm=document.getElementById('in-abm'); st.amiga.cumple=(abd.value&&abm.value)?String(abm.value).padStart(2,'0')+'-'+String(abd.value).padStart(2,'0'):''; }
+  if(conAmiga() && document.getElementById('in-an')){
+    if(st.amiga.tipo==='menor'){ st.amiga.nombre=document.getElementById('in-an').value.trim(); const asur=document.getElementById('in-asur'); if(asur) st.amiga.apellido=asur.value.trim(); const aed=document.getElementById('in-aed'); if(aed) st.amiga.edad=aed.value.replace(/\D/g,'').slice(0,2); const aut=document.getElementById('in-aut'); if(aut) st.amiga.autoriza=aut.checked; }
+    else { st.amiga.nombre=document.getElementById('in-an').value.trim(); st.amiga.phone=document.getElementById('in-ap').value; st.amiga.email=document.getElementById('in-ae').value.trim(); const abd=document.getElementById('in-abd'), abm=document.getElementById('in-abm'); st.amiga.cumple=(abd.value&&abm.value)?String(abm.value).padStart(2,'0')+'-'+String(abd.value).padStart(2,'0'):''; }
+  }
   const bd=document.getElementById('in-bd'), bm=document.getElementById('in-bm'); if(bd&&bm&&bd.value&&bm.value) st.cumple=String(bm.value).padStart(2,'0')+'-'+String(bd.value).padStart(2,'0');
 }
 function aplicarCodigo(){
@@ -2063,7 +2100,7 @@ function aplicarCodigo(){
     capturarDatos(); if(r.codDescartado){ st.q=null; st.code=''; st.codeErr='Ten\u00e9s un beneficio mejor que este cup\u00f3n esper\u00e1ndote \ud83c\udf81 Lo vas a ver al pagar.'; st.codeOpen=true; paso3(); return; }
     if(r.sorpresa && !st.sxVisto){ r.sorpresaOculta=true; }
     capturarDatos(); st.q=r; st.codeErr=''; st.pago='sena'; st.code=r.cod?r.cod.codigo:st.code; paso3();
-  }).withFailureHandler(e=>{ capturarDatos(); st.codeErr=String(e&&e.message||e); paso3(); }).cotizarReserva(cur().items, st.code, st.phone, st.email, st.day, conAmiga()?curB().items:null, conAmiga()?st.amiga.phone:'');
+  }).withFailureHandler(e=>{ capturarDatos(); st.codeErr=String(e&&e.message||e); paso3(); }).cotizarReserva(cur().items, st.code, st.phone, st.email, st.day, conAmiga()?curB().items:null, conAmiga()?(st.amiga.tipo==='menor'?'':st.amiga.phone):'', conAmiga()?st.amiga.tipo:'');
 }
 
 function reservarDirecto(){
@@ -2111,7 +2148,9 @@ function paso4(){
 
 const cuotasTag = () => D.cuotas>1 ? ` <span class="cuotag">hasta ${D.cuotas} cuotas</span>` : '';
 function datosReserva(){ return {ses:SES.get(), items:cur().items, fecha:st.day, inicio:st.time, nombre:st.name, telefono:st.phone, email:st.email, medio:st.medio, codigo:st.q&&st.q.cod?st.q.cod.codigo:'', pago:st.pago, cumple:st.cumple, reconocida:esReco(), ref:st.ref, origen:ORIGEN, productos:prodsElegidos().map(p=>p.id),
-  amiga: conAmiga() ? {items:curB().items, nombre:st.amiga.nombre, telefono:st.amiga.phone, email:st.amiga.email, cumple:st.amiga.cumple} : null}; }
+  amiga: conAmiga() ? (st.amiga.tipo==='menor'
+    ? {items:curB().items, tipo:'menor', nombre:st.amiga.nombre, apellido:st.amiga.apellido, edad:st.amiga.edad, autoriza:st.amiga.autoriza}
+    : {items:curB().items, tipo:'adulta', nombre:st.amiga.nombre, telefono:st.amiga.phone, email:st.amiga.email, cumple:st.amiga.cumple}) : null}; }
 
 function reservarMP(){
   cargando('Reservando tu horario\u2026');
@@ -2249,7 +2288,7 @@ function final(ret){
     lineas = am ? `<div><b>Vos:</b> ${esc(c.n)}</div><div>${cuando}</div><div style="margin-top:6px"><b>${esc(st.amiga.nombre.split(' ')[0])}:</b> ${esc(curB().n)}</div><div>de ${am.inicio} a ${am.fin} h</div><div>Los dos horarios quedaron reservados. Paula verifica la transferencia y les confirma por correo y WhatsApp.</div>`
       : `<div>${esc(c.n)}</div><div>${cuando}</div>${prodLinea()}<div>Tu horario qued\u00f3 reservado. Paula verifica la transferencia y te confirma por correo y WhatsApp.</div>`;
     mailTxt=`Te enviamos los datos de tu reserva a <b>${esc(st.email || (st.reco&&st.reco.mail) || 'tu correo')}</b>`;
-    msg = am ? `Hola! Soy ${st.name}. Reserv\u00e9 ${c.n} para el ${cuando.toLowerCase()} y mi amiga ${st.amiga.nombre} viene despu\u00e9s (${curB().n}, de ${am.inicio} a ${am.fin} h). Envi\u00e9 el comprobante ${st.pago==='total'?'del total de los dos servicios':'de las dos se\u00f1as'}.`
+    msg = am ? `Hola! Soy ${st.name}. Reserv\u00e9 ${c.n} para el ${cuando.toLowerCase()} y ${st.amiga.tipo==='menor'?'conmigo viene':'mi amiga'} ${st.amiga.nombre} ${st.amiga.tipo==='menor'?'':'viene '}despu\u00e9s (${curB().n}, de ${am.inicio} a ${am.fin} h). Envi\u00e9 el comprobante ${st.pago==='total'?'del total de los dos servicios':'de las dos se\u00f1as'}.`
       : `Hola! Soy ${st.name}. Reserv\u00e9 ${c.n} para el ${cuando.toLowerCase()} y envi\u00e9 el comprobante de la transferencia ${st.pago==='total'?'del total del servicio':'de la se\u00f1a'}.`+(prodsTotal()?` Y me llevo el ${prodsElegidos().map(p=>p.nombre).join(' y el ')} \ud83d\udc9c`:'');
     cal=calLinks(st.day, hhmm(st.time), hhmm(st.time+c.d), 'Turno '+D.negocio+' \u00b7 '+c.n);
   }
