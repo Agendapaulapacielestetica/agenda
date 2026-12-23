@@ -630,6 +630,21 @@ button.pill.cobrado{border:0;cursor:pointer;font-family:var(--body)}
 .acompopt small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
 .amaut{margin-top:8px}
 .pill.menorp{background:var(--accent-soft);color:#9a4b12}
+.avmask{position:fixed;inset:0;background:rgba(46,38,34,.5);display:flex;align-items:center;justify-content:center;padding:22px;z-index:9999}
+.avmodal{background:var(--surface);border-radius:20px;padding:26px 22px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.3);max-width:320px;border-top:5px solid var(--accent)}
+.avmodal .avemo{font-size:2.3rem}
+.avmodal h3{font-size:1.35rem;color:var(--ink);margin:8px 0 10px}
+.avmodal p{font-size:.95rem;color:#5a5048;line-height:1.5;margin-bottom:18px}
+.avmodal .btn{width:100%}
+.mov-kpis{display:flex;gap:8px;margin:10px 0}
+.mov-kpi{flex:1;background:var(--accent-soft);border-radius:12px;padding:10px;text-align:center}
+.mov-kpi .n{font-size:1.5rem;font-weight:800;color:var(--accent);line-height:1}
+.mov-kpi .l{font-size:.68rem;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.03em}
+.mov-bar{height:11px;border-radius:999px;overflow:hidden;display:flex;background:#eee;margin-top:6px}
+.mov-bar .a{background:var(--ok)}.mov-bar .b{background:#2E7DB8}
+.mov-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:.78rem;color:var(--muted)}
+.mov-leg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:middle}
+.mov-aviso{margin-top:12px;background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.82rem;color:#8a3d12}
 .amigabox .ai{font-size:1.7rem;line-height:1}
 .amigabox>span:nth-child(2){flex:1;display:grid;gap:2px}.amigabox b{font-size:.92rem}.amigabox small{font-size:.8rem;color:var(--muted);line-height:1.4}
 .amigabox .mas{font-size:1.4rem;color:var(--accent);font-weight:700}
@@ -2479,10 +2494,24 @@ function gestionMover(){
   });
 }
 
+function mostrarAviso(txt){
+  var ov=document.createElement('div'); ov.className='avmask';
+  ov.innerHTML='<div class="avmodal"><div class="avemo">\ud83d\udce2</div><h3>Aviso</h3><p></p><button class="btn" type="button">Entendido</button></div>';
+  ov.querySelector('p').textContent=txt;
+  var cerrar=function(){ try{sessionStorage.setItem('agAviso','1');}catch(e){} ov.remove(); };
+  ov.querySelector('button').onclick=cerrar;
+  ov.addEventListener('click',function(e){ if(e.target===ov) cerrar(); });
+  document.body.appendChild(ov);
+}
+function avisoVisita(){
+  var vio = !!(D && D.aviso && D.aviso.on && D.aviso.texto);
+  try{ if(!sessionStorage.getItem('agVis')){ sessionStorage.setItem('agVis','1'); google.script.run.withSuccessHandler(function(){}).withFailureHandler(function(){}).registrarVisita(SES.get()||'', vio); } }catch(e){}
+  try{ if(vio && !sessionStorage.getItem('agAviso')){ mostrarAviso(D.aviso.texto); } }catch(e){}
+}
 google.script.run.withSuccessHandler(w=>{
   const d = w.datos; RETORNO = w.retorno || null; aplicarMarca(w.marca); d.url = WEB_PAGE;
   if(location.search) history.replaceState(null, '', WEB_PAGE);
-  D=d; document.getElementById('negocio').textContent = d.negocio; botonGaleria();
+  D=d; document.getElementById('negocio').textContent = d.negocio; botonGaleria(); avisoVisita();
   const tok = SES.get();
   const conSesion = fn => { cargando('Entrando\u2026'); google.script.run.withSuccessHandler(r=>{ if(r && r.ok){ ESP=r.espacio; fn(); } else { SES.clear(); fn(true); } }).withFailureHandler(()=>fn(true)).sesion(tok); };
   if(RETORNO && RETORNO.estado==='codigo'){ st.code=String(RETORNO.codigo||''); st.codeOpen=true; if(tok) conSesion(sin=>{ if(sin) render(); else irAReservar(st.code); }); else render(); }
